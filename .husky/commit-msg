@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+
+[ "$SKIP_PRECOMMIT" = "1" ] && exit 0
+
+node .husky/lib/validate-commit-msg.mjs "$1"

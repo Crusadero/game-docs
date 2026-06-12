@@ -1,0 +1,12 @@
+{
+  "name": "game-docs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shared documentation and Claude Code operating contract for the game project",
+  "scripts": {
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.1.5"
+  }
+}
