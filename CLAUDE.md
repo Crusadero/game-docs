@@ -8,6 +8,14 @@
 
 ---
 
+## 🤖 How Claude works here (operating contract)
+
+**Before doing any work, read [`workflow/README.md`](./workflow/README.md).** It is the operating contract shared across all repos: authority (Claude drives topic branches; `main`/`master` is read-only), coding [`rules`](./workflow/rules.md), [`git-conventions`](./workflow/git-conventions.md), and [`documentation`](./workflow/documentation.md) policy. It is enforced by husky hooks in each repo.
+
+This file and `docs/` are the **design tier** — what the game *is*. `workflow/` is the **operational tier** — how Claude behaves. Each repo's own root `CLAUDE.md` is a lean index pointing back here.
+
+---
+
 ## 🗺️ Documentation Navigator
 
 ### Read in This Order
