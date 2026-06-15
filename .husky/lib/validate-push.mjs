@@ -5,7 +5,14 @@ const ZERO_SHA = '0000000000000000000000000000000000000000';
 
 function currentBranch() {
   try {
-    return execSync('git rev-parse --abbrev-ref HEAD', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return execSync('git rev-parse --abbrev-ref HEAD', {
+      encoding: 'utf8',
+      stdio: [
+        'ignore',
+        'pipe',
+        'ignore',
+      ],
+    }).trim();
   } catch {
     return '';
   }
@@ -31,7 +38,10 @@ if (PROTECTED_BRANCHES.has(branch)) {
 }
 
 for (const line of lines) {
-  const [, localSha, remoteRef] = line.split(/\s+/);
+  const [
+    , localSha,
+    remoteRef,
+  ] = line.split(/\s+/);
   if (!remoteRef) continue;
   const refName = remoteRef.replace(/^refs\/heads\//, '');
   if (PROTECTED_BRANCHES.has(refName)) {

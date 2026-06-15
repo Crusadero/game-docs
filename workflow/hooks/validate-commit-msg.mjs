@@ -2,12 +2,38 @@ import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
 const PROTECTED_BRANCHES = new Set(['main', 'master']);
-const ALLOWED_TYPES = new Set(['feat', 'fix', 'refactor', 'test', 'docs', 'perf', 'chore', 'build', 'ci']);
-const SCOPE_REQUIRED = new Set(['feat', 'fix', 'refactor', 'test']);
+const ALLOWED_TYPES = new Set([
+  'feat',
+  'fix',
+  'refactor',
+  'test',
+  'docs',
+  'perf',
+  'chore',
+  'build',
+  'ci',
+]);
+const SCOPE_REQUIRED = new Set([
+  'feat',
+  'fix',
+  'refactor',
+  'test',
+]);
 const VAGUE_SUBJECTS = new Set([
-  'wip', 'update', 'misc', 'cleanup', 'tag', 'split',
-  'fix', 'fixes', 'fixed', 'remove logs', 'fix bug', 'fix typo',
-  'changes', 'stuff',
+  'wip',
+  'update',
+  'misc',
+  'cleanup',
+  'tag',
+  'split',
+  'fix',
+  'fixes',
+  'fixed',
+  'remove logs',
+  'fix bug',
+  'fix typo',
+  'changes',
+  'stuff',
 ]);
 const TASK_ID_RE = /\bGS-[0-9]|\bP[0-9]-[0-9]|\bphase [0-9]|\bphase [a-z]\b|§[0-9]/i;
 const FORMAT_RE = /^(?<type>[a-z]+)(?:\((?<scope>[a-z0-9-]+)\))?: (?<subject>.+)$/;
@@ -26,7 +52,7 @@ function validateSubject(subject) {
 
   const m = subject.match(FORMAT_RE);
   if (!m) {
-    v.push("not 'type(scope): subject' format");
+    v.push('not \'type(scope): subject\' format');
     return v;
   }
   const { type: ctype, scope, subject: text } = m.groups;
@@ -53,7 +79,14 @@ function validateSubject(subject) {
 
 function currentBranch() {
   try {
-    return execSync('git rev-parse --abbrev-ref HEAD', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return execSync('git rev-parse --abbrev-ref HEAD', {
+      encoding: 'utf8',
+      stdio: [
+        'ignore',
+        'pipe',
+        'ignore',
+      ],
+    }).trim();
   } catch {
     return '';
   }
